@@ -1,0 +1,28 @@
+@host = http://localhost:5080
+
+### Valid
+POST {{host}}/api/cuti
+Content-Type: application/json
+
+{ "namaPegawai": "Budi Santoso", "tanggalMulai": "2027-01-05", "jumlahHari": 3 }
+
+### Tidak valid: jumlah hari di luar 1-12
+POST {{host}}/api/cuti
+Content-Type: application/json
+
+{ "namaPegawai": "Budi Santoso", "tanggalMulai": "2027-01-05", "jumlahHari": 20 }
+
+### Tidak valid: sisa cuti tidak cukup (validasi async)
+POST {{host}}/api/cuti
+Content-Type: application/json
+
+{ "namaPegawai": "Siti Rahma", "tanggalMulai": "2027-01-05", "jumlahHari": 5 }
+
+### Tidak valid: tanggal di masa lalu
+POST {{host}}/api/cuti
+Content-Type: application/json
+
+{ "namaPegawai": "Budi Santoso", "tanggalMulai": "2020-01-01", "jumlahHari": 2 }
+
+### Dokumen OpenAPI
+GET {{host}}/openapi/v1.json

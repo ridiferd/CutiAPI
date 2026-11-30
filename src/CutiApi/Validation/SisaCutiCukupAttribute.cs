@@ -21,11 +21,12 @@ public sealed class SisaCutiCukupAttribute : AsyncValidationAttribute
     protected override async Task<ValidationResult?> IsValidAsync(
         object? value, ValidationContext context, CancellationToken cancellationToken)
     {
-        if (value is not int jumlahHari || context.ObjectInstance is not PengajuanCuti p)
+        if (value is not int jumlahHari || context.ObjectInstance is not PengajuanCuti p ||
+            string.IsNullOrWhiteSpace(p.NamaPegawai))
             return ValidationResult.Success;
 
-        var store = (ISisaCutiStore?)context.GetService(typeof(ISisaCutiStore));
-        if (store is null) return ValidationResult.Success;
+        var store = (ISisaCutiRepository?)context.GetService(typeof(ISisaCutiRepository))
+            ?? throw new InvalidOperationException("Repository sisa cuti belum terdaftar.");
 
         var sisa = await store.GetSisaHariAsync(p.NamaPegawai, cancellationToken);
         return jumlahHari > sisa

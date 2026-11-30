@@ -3,13 +3,13 @@ using CutiApi.Models;
 
 namespace CutiApi.Services;
 
-public interface ISisaCutiStore
+public interface ISisaCutiRepository
 {
     Task<int> GetSisaHariAsync(string namaPegawai, CancellationToken ct = default);
 }
 
 /// <summary>Pengganti database untuk demo. Pegawai tak dikenal diberi jatah 12 hari.</summary>
-public sealed class InMemorySisaCutiStore : ISisaCutiStore
+public sealed class InMemorySisaCutiRepository : ISisaCutiRepository
 {
     private readonly ConcurrentDictionary<string, int> _sisa = new(StringComparer.OrdinalIgnoreCase)
     {

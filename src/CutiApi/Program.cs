@@ -5,7 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();          // OpenAPI 3.2 secara default di .NET 11
 builder.Services.AddValidation();       // Atribut validasi dijalankan sebelum handler
-builder.Services.AddSingleton<ISisaCutiStore, InMemorySisaCutiStore>();
+builder.Services.AddSingleton<ISisaCutiRepository, InMemorySisaCutiRepository>();
 builder.Services.AddSingleton<IPengajuanCutiRepository, InMemoryPengajuanCutiRepository>();
 builder.Services.AddSingleton(TimeProvider.System);
 
@@ -27,7 +27,7 @@ cuti.MapGet("/{id:int}", (int id, IPengajuanCutiRepository repo) =>
     repo.Cari(id) is { } p ? Results.Ok(p) : Results.NotFound())
 .WithName("LihatCuti");
 
-cuti.MapGet("/sisa/{namaPegawai}", async (string namaPegawai, ISisaCutiStore store, CancellationToken ct) =>
+cuti.MapGet("/sisa/{namaPegawai}", async (string namaPegawai, ISisaCutiRepository store, CancellationToken ct) =>
     TypedResults.Ok(new { namaPegawai, sisaHari = await store.GetSisaHariAsync(namaPegawai, ct) }))
 .WithName("LihatSisaCuti");
 
